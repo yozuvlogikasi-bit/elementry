@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Итоговый тест уровня A1 — Переход на уровень A2</title>
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Подключение шрифтов Inter и Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            300: '#a5b4fc',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Плавные анимации появления экранов */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        /* Кастомный фокус и плавные переходы */
+        .option-card {
+            transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col selection:bg-brand-100 selection:text-brand-700">
+
+    <!-- Верхняя панель навигации -->
+    <header class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <!-- Логотип и название -->
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-blue-600 flex items-center justify-center text-white font-display font-bold text-sm shadow-sm shrink-0">
+                    A1→A2
+                </div>
+                <div>
+                    <span class="font-display font-bold text-slate-900 text-sm sm:text-base tracking-tight block leading-tight">English Level Test</span>
+                    <span class="text-[11px] sm:text-xs text-slate-500 font-medium block">Итоговый контроль A1</span>
+                </div>
+            </div>
+
+            <!-- Статус во время прохождения теста -->
+            <div id="test-header-stats" class="hidden flex items-center gap-2.5 sm:gap-4">
+                <!-- Категория вопроса в шапке для мобильных/ПК -->
+                <span id="header-category-pill" class="hidden md:inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-50 text-brand-700">
+                    Грамматика
+                </span>
+
+                <!-- Счетчик прогресса -->
+                <div class="text-xs sm:text-sm font-semibold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-xl">
+                    <span id="header-question-counter" class="text-slate-900">Вопрос 1 из 20</span>
+                </div>
+
+                <!-- Таймер обратного отсчета (показывается, если таймер включен) -->
+                <div id="timer-badge" class="flex items-center gap-1.5 bg-indigo-50 border border-indigo-100 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-brand-700">
+                    <svg class="w-4 h-4 text-brand-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span id="timer-display" class="tabular-nums">15:00</span>
+                </div>
+            </div>
+        </div>
+        <!-- Прогресс-бар прохождения -->
+        <div id="progress-container" class="hidden w-full bg-slate-100 h-1.5">
+            <div id="progress-bar" class="bg-gradient-to-r from-brand-500 to-blue-500 h-1.5 transition-all duration-300 ease-out" style="width: 5%"></div>
+        </div>
+    </header>
+
+    <!-- Основная рабочая область -->
+    <main class="flex-grow flex items-center justify-center p-4 sm:p-6">
+        <div class="w-full max-w-3xl">
+
+            <!-- ================= 1. ЭКРАН ПРИВЕТСТВИЯ (START SCREEN) ================= -->
+            <section id="welcome-screen" class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-10 animate-fade-in">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold uppercase tracking-wider mb-4">
+                    <span class="w-2 h-2 rounded-full bg-brand-600"></span>
+                    CEFR A1 → A2 Assessment
+                </div>
+
+                <h1 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3 leading-tight">
+                    Переход на уровень A2 <span class="text-brand-600">(Английский язык)</span>
+                </h1>
+
+                <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-7">
+                    Проверьте базу уровня A1 (Elementary), чтобы убедиться, что вы готовы к переходу на следующий этап обучения.
+                </p>
+
+                <!-- 3 карточки с ключевыми параметрами теста -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-7">
+                    <div class="bg-slate-50/90 rounded-2xl p-4 border border-slate-200/60">
+                        <div class="w-9 h-9 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center mb-2.5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                            </svg>
+                        </div>
+                        <div class="font-bold text-slate-900 text-sm">20 вопросов</div>
+                        <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Грамматика, базовая лексика и чтение текста</p>
+                    </div>
+
+                    <div class="bg-slate-50/90 rounded-2xl p-4 border border-slate-200/60">
+                        <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center mb-2.5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="font-bold text-slate-900 text-sm">Время: 15 минут</div>
+                        <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Таймер можно отключить перед стартом</p>
+                    </div>
+
+                    <div class="bg-slate-50/90 rounded-2xl p-4 border border-slate-200/60">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-2.5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="font-bold text-slate-900 text-sm">Проходной балл: 75%</div>
+                        <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">От 15 из 20 правильных ответов для перехода</p>
+                    </div>
+                </div>
+
+                <!-- Список проверяемых тем уровня A1 -->
+                <div class="bg-brand-50/50 rounded-2xl p-4 sm:p-5 mb-7 border border-brand-100">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-brand-700 mb-3">
+                        Проверяемые темы уровня A1:
+                    </h2>
+                    <div class="flex flex-wrap gap-2 text-xs font-medium text-slate-700">
+                        <span class="bg-white px-3 py-1.5 rounded-xl border border-slate-200/80 shadow-2xs">Present Simple & Continuous</span>
+                        <span class="bg-white px-3 py-1.5 rounded-xl border border-slate-200/80 shadow-2xs">Past Simple (правильные и неправильные глаголы)</span>
+                        <span class="bg-white px-3 py-1.5 rounded-xl border border-slate-200/80 shadow-2xs">Артикли (a / an / the)</span>
+                        <span class="bg-white px-3 py-1.5 rounded-xl border border-slate-200/80 shadow-2xs">Предлоги времени и места</span>
+                        <span class="bg-white px-3 py-1.5 rounded-xl border border-slate-200/80 shadow-2xs">Модальные глаголы (can / must)</span>
+                        <span class="bg-white px-3 py-1.5 rounded-xl border border-slate-200/80 shadow-2xs">Сравнительная степень прилагательных</span>
+                        <span class="bg-white px-3 py-1.5 rounded-xl border border-slate-200/80 shadow-2xs">Базовая лексика</span>
+                        <span class="bg-white px-3 py-1.5 rounded-xl border border-slate-200/80 shadow-2xs">Понимание короткого текста</span>
+                    </div>
+                </div>
+
+                <!-- Настройка таймера и кнопка запуска -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-slate-100">
+                    <!-- Переключатель таймера -->
+                    <label class="inline-flex items-center gap-3 cursor-pointer select-none py-1">
+                        <div class="relative">
+                            <input type="checkbox" id="timer-toggle" class="sr-only peer" checked>
+                            <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-brand-500/20 rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-600"></div>
+                        </div>
+                        <div>
+                            <span class="text-sm font-semibold text-slate-800 block">Таймер на 15 минут</span>
+                            <span id="timer-toggle-hint" class="text-xs text-slate-500">Включен режим экзамена</span>
+                        </div>
+                    </label>
+
+                    <button onclick="startTest()" class="w-full sm:w-auto px-8 py-4 bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-semibold rounded-2xl shadow-md shadow-brand-500/20 transition-all flex items-center justify-center gap-2 text-base cursor-pointer">
+                        <span>Начать тест</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================= 2. ЭКРАН ПРОХОЖДЕНИЯ ТЕСТА (QUIZ SCREEN) ================= -->
+            <section id="quiz-screen" class="hidden space-y-4 sm:space-y-5 animate-fade-in">
+                
+                <!-- Интерактивная мини-панель номеров вопросов (1–20) -->
+                <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80">
+                    <div class="flex items-center justify-between mb-2.5 px-0.5">
+                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Навигация по вопросам</span>
+                        <span class="text-xs font-medium text-slate-500">Отвечено: <strong id="answered-count" class="text-brand-600">0</strong> из 20</span>
+                    </div>
+                    <div id="question-nav-grid" class="grid grid-cols-10 gap-1.5 sm:gap-2">
+                        <!-- Кнопки 1-20 генерируются динамически -->
+                    </div>
+                </div>
+
+                <!-- Основная карточка вопроса -->
+                <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-8">
+                    
+                    <!-- Бейджи номера и категории -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                        <span id="question-number-badge" class="text-xs sm:text-sm font-bold text-brand-700 bg-brand-50 px-3 py-1 rounded-xl">
+                            Вопрос 1 из 20
+                        </span>
+                        <div class="flex items-center gap-2">
+                            <span id="question-category-badge" class="text-xs font-semibold px-3 py-1 rounded-xl bg-slate-100 text-slate-700">
+                                Грамматика
+                            </span>
+                            <span class="hidden sm:inline-block text-[11px] text-slate-400 font-medium bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200/60">
+                                Клавиши 1–4 и Enter
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Текст для блока «Чтение» (показывается на вопросах 18–20) -->
+                    <div id="reading-passage-box" class="hidden mb-6 p-4 sm:p-5 bg-blue-50/60 border border-blue-200/80 rounded-2xl">
+                        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-800 mb-2">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                            </svg>
+                            Прочитайте короткий текст и ответьте на вопрос:
+                        </div>
+                        <p id="reading-passage-text" class="text-sm sm:text-base leading-relaxed text-slate-800 font-normal"></p>
+                    </div>
+
+                    <!-- Формулировка вопроса -->
+                    <h2 id="question-text" class="text-lg sm:text-2xl font-bold text-slate-900 mb-6 leading-snug">
+                        <!-- Вопрос подставляется через JS -->
+                    </h2>
+
+                    <!-- 4 кликабельные карточки вариантов ответа -->
+                    <div id="options-container" class="space-y-3">
+                        <!-- Варианты подставляются через JS -->
+                    </div>
+
+                    <!-- Мягкое предупреждение при попытке завершить тест с пропущенными вопросами -->
+                    <div id="unanswered-warning" class="hidden mt-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-start gap-2.5 text-sm text-amber-900">
+                            <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                            </svg>
+                            <div>
+                                <p class="font-semibold">Вы ответили не на все вопросы!</p>
+                                <p id="unanswered-list-text" class="text-xs text-amber-800 mt-0.5">Пропущены вопросы: 2, 5</p>
+                            </div>
+                        </div>
+                        <button onclick="finishTest(true)" class="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold rounded-xl transition-colors shrink-0 cursor-pointer">
+                            Завершить всё равно
+                        </button>
+                    </div>
+
+                    <!-- Кнопки навигации Назад / Далее / Завершить -->
+                    <div class="mt-8 pt-5 border-t border-slate-100 flex items-center justify-between gap-3">
+                        <button id="prev-btn" onclick="prevQuestion()" class="px-5 py-3 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold text-sm transition-colors flex items-center gap-1.5 disabled:opacity-40 disabled:pointer-events-none cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                            </svg>
+                            <span>Назад</span>
+                        </button>
+
+                        <button id="next-btn" onclick="nextQuestion()" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer">
+                            <span>Далее</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </button>
+
+                        <button id="finish-btn" onclick="finishTest(false)" class="hidden px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer">
+                            <span>Завершить тест</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= 3. ЭКРАН РЕЗУЛЬТАТОВ (RESULTS SCREEN) ================= -->
+            <section id="results-screen" class="hidden space-y-6 animate-fade-in">
+                
+                <!-- Карточка итогового вердикта -->
+                <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-10">
+                    <!-- Уведомление, если время вышло автоматически -->
+                    <div id="timeout-banner" class="hidden mb-6 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 text-xs sm:text-sm font-medium text-center">
+                        Время вышло! Тест был завершён автоматически по истечении 15 минут.
+                    </div>
+
+                    <div class="flex flex-col md:flex-row items-center gap-6 sm:gap-8">
+                        <!-- Круговой прогресс-бар -->
+                        <div class="relative w-36 h-36 flex items-center justify-center shrink-0">
+                            <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="42" stroke="#f1f5f9" stroke-width="10" fill="none" />
+                                <circle id="score-circle" cx="50" cy="50" r="42" stroke="#4f46e5" stroke-width="10" fill="none" stroke-dasharray="263.89" stroke-dashoffset="263.89" stroke-linecap="round" class="transition-all duration-1000 ease-out" />
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                                <span id="score-percentage" class="font-display text-3xl font-extrabold text-slate-900">0%</span>
+                                <span id="score-fraction" class="text-xs font-semibold text-slate-500 mt-0.5">0 из 20</span>
+                            </div>
+                        </div>
+
+                        <!-- Текст вердикта -->
+                        <div class="text-center md:text-left flex-grow">
+                            <div id="verdict-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3">
+                                Результат теста
+                            </div>
+                            <h2 id="verdict-title" class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 mb-2 leading-snug">
+                                <!-- Заголовок вердикта -->
+                            </h2>
+                            <p id="verdict-subtitle" class="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
+                                <!-- Дополнительный комментарий -->
+                            </p>
+                            <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 text-xs text-slate-500">
+                                <span class="bg-slate-100 px-3 py-1.5 rounded-xl font-medium">
+                                    Проходной порог A2: <strong class="text-slate-700">75% (15 баллов)</strong>
+                                </span>
+                                <span id="time-spent-badge" class="bg-slate-100 px-3 py-1.5 rounded-xl font-medium">
+                                    Время: <strong id="final-time" class="text-slate-700">00:00</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Разбивка результатов по разделам с рекомендациями -->
+                    <div class="mt-8 pt-7 border-t border-slate-100">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">
+                            Анализ по разделам и рекомендации
+                        </h3>
+                        <div id="category-breakdown" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <!-- Карточки разделов генерируются через JS -->
+                        </div>
+                    </div>
+
+                    <!-- Кнопки действий -->
+                    <div class="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-center gap-3">
+                        <button onclick="restartTest()" class="w-full sm:w-auto px-7 py-3.5 bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-semibold rounded-2xl shadow-sm transition-all flex items-center justify-center gap-2 text-sm cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                            </svg>
+                            <span>Пройти тест заново</span>
+                        </button>
+                        <a href="#review-section" class="w-full sm:w-auto px-7 py-3.5 bg-slate-100 hover:bg-slate-200/80 text-slate-700 font-semibold rounded-2xl transition-all text-sm text-center">
+                            Смотреть разбор вопросов ↓
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Подробный разбор всех 20 вопросов -->
+                <div id="review-section" class="space-y-4 pt-2">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1">
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-slate-900">Подробный разбор ответов</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Изучите объяснения правил для закрепления материала</p>
+                        </div>
+                        
+                        <!-- Фильтр: Все вопросы / Только ошибки -->
+                        <div class="inline-flex bg-slate-200/70 p-1 rounded-xl self-start">
+                            <button onclick="filterReview('all')" id="filter-all" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-xs transition-all cursor-pointer">
+                                Все вопросы (20)
+                            </button>
+                            <button onclick="filterReview('incorrect')" id="filter-incorrect" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
+                                Только ошибки
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="review-list" class="space-y-4">
+                        <!-- Карточки разбора генерируются через JS -->
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="py-6 text-center text-xs text-slate-400">
+        Итоговый тест уровня A1 → Переход на уровень A2 • Методическая проверка базового английского
+    </footer>
+
+    <!-- ================= ЛОГИКА ПРИЛОЖЕНИЯ ================= -->
+    <script>
+        // Текст уровня A1 для блока "Чтение" (вопросы 18, 19, 20)
+        const READING_PASSAGE = `My name is Anna and I live in a small flat in Manchester. Every morning, I wake up at 7:00 AM, drink a cup of coffee, and walk to the bus stop. I work as a shop assistant in a big bookshop in the city centre. I really love my job because I like reading and talking to people. On Saturdays, I don't work. I usually meet my best friend Kate at a café near the park, and in the evening we often watch films at my place.`;
+
+        // Методически выверенная база из 20 вопросов уровня A1 (переход на A2)
+        const BASE_QUESTIONS = [
+            // --- БЛОК 1: ГРАММАТИКА (12 вопросов) ---
+            {
+                id: 1,
+                category: "Грамматика",
+                topic: "Present Simple (3-е лицо ед. числа)",
+                question: "My brother _____ in a bank in London.",
+                options: ["work", "works", "working", "is work"],
+                correct: 1,
+                explanation: "Речь идет о постоянном факте (Present Simple). Подлежащее «My brother» можно заменить местоимением «he» (он), поэтому к глаголу добавляется окончание -s: «works»."
+            },
+            {
+                id: 2,
+                category: "Грамматика",
+                topic: "Present Continuous (действие в момент речи)",
+                question: "Listen! Someone _____ the piano upstairs.",
+                options: ["plays", "play", "is playing", "played"],
+                correct: 2,
+                explanation: "Слово «Listen!» (Послушай!) указывает на то, что действие происходит прямо сейчас, в момент речи. Используем время Present Continuous: «is playing»."
+            },
+            {
+                id: 3,
+                category: "Грамматика",
+                topic: "Present Simple vs Present Continuous",
+                question: "She usually drinks tea in the morning, but today she _____ coffee.",
+                options: ["drinks", "is drinking", "drink", "drank"],
+                correct: 1,
+                explanation: "Обычное повторяющееся действие передается через Present Simple («usually drinks»), а временное действие, происходящее сегодня в виде исключения — через Present Continuous («is drinking»)."
+            },
+            {
+                id: 4,
+                category: "Грамматика",
+                topic: "Past Simple (неправильные глаголы)",
+                question: "We _____ a very interesting film at the cinema yesterday.",
+                options: ["see", "seeded", "saw", "seen"],
+                correct: 2,
+                explanation: "Слово «yesterday» (вчера) указывает на прошедшее время Past Simple. Глагол «see» (видеть) — неправильный, его вторая форма — «saw»."
+            },
+            {
+                id: 5,
+                category: "Грамматика",
+                topic: "Past Simple (правильные глаголы и отрицание)",
+                question: "Tom _____ to the party last Friday because he was sick.",
+                options: ["didn't go", "didn't went", "not went", "doesn't go"],
+                correct: 0,
+                explanation: "В отрицании в Past Simple используется вспомогательный глагол «didn't», а основной глагол ставится в начальную форму (без окончания и без 2-й формы): «didn't go»."
+            },
+            {
+                id: 6,
+                category: "Грамматика",
+                topic: "Глагол to be в Past Simple",
+                question: "Where _____ you at 8 o'clock last night?",
+                options: ["was", "did", "were", "are"],
+                correct: 2,
+                explanation: "В предложении нет смыслового глагола действия, поэтому нужен глагол «to be» в прошедшем времени. С местоимением «you» всегда используется форма «were»."
+            },
+            {
+                id: 7,
+                category: "Грамматика",
+                topic: "Артикли (a / an / the)",
+                question: "My father is _____ engineer, and my mother is _____ teacher.",
+                options: ["a / a", "an / a", "the / a", "an / an"],
+                correct: 1,
+                explanation: "Перед названиями профессий в единственном числе ставится неопределенный артикль. «Engineer» начинается с гласного звука [e], поэтому нужен артикль «an», а «teacher» — с согласного [t], поэтому «a»."
+            },
+            {
+                id: 8,
+                category: "Грамматика",
+                topic: "Определенный артикль the",
+                question: "Can you close _____ door, please? It's cold in here.",
+                options: ["a", "an", "the", "—"],
+                correct: 2,
+                explanation: "Собеседники находятся в одной комнате и оба понимают, о какой именно двери идет речь, поэтому используется определенный артикль «the»."
+            },
+            {
+                id: 9,
+                category: "Грамматика",
+                topic: "Предлоги времени (in, on, at)",
+                question: "My birthday is _____ October, and this year it is _____ a Sunday.",
+                options: ["in / on", "on / in", "at / on", "in / at"],
+                correct: 0,
+                explanation: "С месяцами всегда используется предлог «in» (in October), а с днями недели — предлог «on» (on a Sunday)."
+            },
+            {
+                id: 10,
+                category: "Грамматика",
+                topic: "Предлоги места (in, on, at)",
+                question: "Look! There is a lovely picture _____ the wall.",
+                options: ["in", "at", "on", "under"],
+                correct: 2,
+                explanation: "Когда предмет находится на поверхности (в том числе на вертикальной поверхности стены), используется предлог «on» (on the wall)."
+            },
+            {
+                id: 11,
+                category: "Грамматика",
+                topic: "Модальные глаголы (can / must)",
+                question: "You _____ drive a car without a driving licence. It's against the law.",
+                options: ["can", "mustn't", "don't must", "can to"],
+                correct: 1,
+                explanation: "Для выражения строгого запрета («нельзя, запрещено законом») используется отрицательная форма модального глагола must — «mustn't»."
+            },
+            {
+                id: 12,
+                category: "Грамматика",
+                topic: "Сравнительная степень прилагательных",
+                question: "Summer in Spain is _____ than summer in England.",
+                options: ["hoter", "more hot", "hotter", "the hottest"],
+                correct: 2,
+                explanation: "Слово «than» (чем) указывает на сравнительную степень. «Hot» — короткое слово с краткой гласной между согласными, поэтому конечная согласная удваивается: «hotter»."
+            },
+
+            // --- БЛОК 2: ЛЕКСИКА (5 вопросов) ---
+            {
+                id: 13,
+                category: "Лексика",
+                topic: "Семья и родственники",
+                question: "My mother's sister is my _____.",
+                options: ["niece", "cousin", "aunt", "grandmother"],
+                correct: 2,
+                explanation: "Сестра мамы или папы по-английски — «aunt» (тётя). «Niece» — племянница, «cousin» — двоюродный брат или сестра."
+            },
+            {
+                id: 14,
+                category: "Лексика",
+                topic: "Повседневные глаголы и устойчивые выражения",
+                question: "I always _____ a shower before I go to bed.",
+                options: ["do", "make", "have", "go"],
+                correct: 2,
+                explanation: "«Принимать душ» — устойчивое словосочетание «have a shower» (в американском английском также «take a shower»)."
+            },
+            {
+                id: 15,
+                category: "Лексика",
+                topic: "Время и расписание",
+                question: "It's 7:45. In English we can also say it's _____.",
+                options: ["a quarter past seven", "a quarter to eight", "half past seven", "a quarter to seven"],
+                correct: 1,
+                explanation: "7:45 — это без пятнадцати восемь (без четверти восемь). «Без четверти» передается фразой «a quarter to...», значит «a quarter to eight»."
+            },
+            {
+                id: 16,
+                category: "Лексика",
+                topic: "Места в городе",
+                question: "Where do you go when you want to buy fresh bread and cakes?",
+                options: ["To the library", "To the pharmacy", "To the bakery", "To the post office"],
+                correct: 2,
+                explanation: "Свежий хлеб и выпечку покупают в пекарне/булочной — «bakery». «Pharmacy» — аптека, «library» — библиотека."
+            },
+            {
+                id: 17,
+                category: "Лексика",
+                topic: "Прилагательные-антонимы",
+                question: "This suitcase isn't light at all! It is very _____.",
+                options: ["cheap", "heavy", "noisy", "empty"],
+                correct: 1,
+                explanation: "Антоним слову «light» (лёгкий по весу) — «heavy» (тяжёлый). «Cheap» — дешёвый, «empty» — пустой."
+            },
+
+            // --- БЛОК 3: ЧТЕНИЕ (3 вопроса по тексту READING_PASSAGE) ---
+            {
+                id: 18,
+                category: "Чтение",
+                isReading: true,
+                topic: "Понимание деталей текста",
+                question: "How does Anna get to the bus stop in the morning?",
+                options: ["By car", "On foot", "By bike", "By train"],
+                correct: 1,
+                explanation: "В тексте сказано: «...and walk to the bus stop» («иду пешком до автобусной остановки»), что соответствует выражению «on foot» (пешком)."
+            },
+            {
+                id: 19,
+                category: "Чтение",
+                isReading: true,
+                topic: "Понимание деталей текста",
+                question: "Why does Anna like her job?",
+                options: [
+                    "Because the bookshop is near her flat",
+                    "Because she doesn't work on Saturdays",
+                    "Because she enjoys reading and talking to people",
+                    "Because she gets free coffee every morning"
+                ],
+                correct: 2,
+                explanation: "В предложении указана прямая причина: «I really love my job because I like reading and talking to people»."
+            },
+            {
+                id: 20,
+                category: "Чтение",
+                isReading: true,
+                topic: "Понимание деталей текста",
+                question: "What do Anna and Kate usually do on Saturday evenings?",
+                options: [
+                    "They go to a café near the park",
+                    "They work at the bookshop",
+                    "They watch films at Anna's flat",
+                    "They go for a walk in the city centre"
+                ],
+                correct: 2,
+                explanation: "В последнем предложении говорится: «...and in the evening we often watch films at my place» («at my place» означает «у меня дома», то есть в квартире Анны)."
+            }
+        ];
+
+        // Состояние приложения
+        let questions = []; // Рабочий массив вопросов с перемешанными вариантами
+        let currentIndex = 0;
+        let userAnswers = new Array(20).fill(null);
+        let timerEnabled = true;
+        let totalTimeSeconds = 15 * 60; // 15 минут
+        let remainingSeconds = 15 * 60;
+        let timerInterval = null;
+        let isFinished = false;
+        let finishedByTimeout = false;
+
+        // Слушатель изменения переключателя таймера на стартовом экране
+        const timerToggleEl = document.getElementById('timer-toggle');
+        const timerHintEl = document.getElementById('timer-toggle-hint');
+        timerToggleEl.addEventListener('change', (e) => {
+            timerEnabled = e.target.checked;
+            timerHintEl.textContent = timerEnabled 
+                ? 'Включен режим экзамена' 
+                : 'Таймер отключен — можно решать в своём темпе';
+        });
+
+        // Функция перемешивания вариантов ответов (алгоритм Фишера — Йетса)
+        function prepareShuffledQuestions() {
+            return BASE_QUESTIONS.map(q => {
+                const indexedOptions = q.options.map((text, idx) => ({
+                    text,
+                    isCorrect: idx === q.correct
+                }));
+
+                for (let i = indexedOptions.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [indexedOptions[i], indexedOptions[j]] = [indexedOptions[j], indexedOptions[i]];
+                }
+
+                return {
+                    ...q,
+                    options: indexedOptions.map(o => o.text),
+                    correct: indexedOptions.findIndex(o => o.isCorrect)
+                };
+            });
+        }
+
+        // Форматирование секунд в ММ:СС
+        function formatTime(sec) {
+            const m = Math.floor(sec / 60).toString().padStart(2, '0');
+            const s = (sec % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        // Запуск теста
+        function startTest() {
+            questions = prepareShuffledQuestions();
+            currentIndex = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            isFinished = false;
+            finishedByTimeout = false;
+            timerEnabled = timerToggleEl.checked;
+            remainingSeconds = totalTimeSeconds;
+
+            // Переключение экранов
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('results-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            document.getElementById('test-header-stats').classList.remove('hidden');
+            document.getElementById('progress-container').classList.remove('hidden');
+
+            // Настройка отображения таймера
+            const timerBadge = document.getElementById('timer-badge');
+            if (timerEnabled) {
+                timerBadge.classList.remove('hidden');
+                timerBadge.className = 'flex items-center gap-1.5 bg-indigo-50 border border-indigo-100 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-brand-700';
+                document.getElementById('timer-display').textContent = formatTime(remainingSeconds);
+                startTimer();
+            } else {
+                timerBadge.classList.add('hidden');
+            }
+
+            renderNavGrid();
+            renderQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Запуск обратного отсчета
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                remainingSeconds--;
+                const display = document.getElementById('timer-display');
+                const badge = document.getElementById('timer-badge');
+                display.textContent = formatTime(Math.max(0, remainingSeconds));
+
+                // Визуальное предупреждение, когда остаётся меньше 2 минут
+                if (remainingSeconds <= 120 && remainingSeconds > 0) {
+                    badge.className = 'flex items-center gap-1.5 bg-rose-50 border border-rose-200 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-rose-600 animate-pulse';
+                }
+
+                if (remainingSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    finishedByTimeout = true;
+                    finishTest(true);
+                }
+            }, 1000);
+        }
+
+        // Отрисовка мини-панели навигации по вопросам 1-20
+        function renderNavGrid() {
+            const grid = document.getElementById('question-nav-grid');
+            grid.innerHTML = '';
+
+            questions.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = idx + 1;
+                btn.title = `Вопрос ${idx + 1} (${q.category})`;
+                
+                const isCurrent = idx === currentIndex;
+                const isAnswered = userAnswers[idx] !== null;
+
+                let classes = 'h-8 sm:h-9 rounded-xl text-xs font-bold transition-all flex items-center justify-center cursor-pointer ';
+                if (isCurrent) {
+                    classes += 'bg-brand-600 text-white ring-2 ring-brand-300 shadow-xs';
+                } else if (isAnswered) {
+                    classes += 'bg-brand-50 text-brand-700 border border-brand-200 hover:bg-brand-100';
+                } else {
+                    classes += 'bg-slate-50 text-slate-500 border border-slate-200/80 hover:bg-slate-100';
+                }
+
+                btn.className = classes;
+                btn.onclick = () => {
+                    currentIndex = idx;
+                    document.getElementById('unanswered-warning').classList.add('hidden');
+                    renderQuestion();
+                };
+                grid.appendChild(btn);
+            });
+
+            // Обновление счетчика отвеченных
+            const answeredTotal = userAnswers.filter(a => a !== null).length;
+            document.getElementById('answered-count').textContent = answeredTotal;
+        }
+
+        // Отрисовка текущего вопроса
+        function renderQuestion() {
+            const q = questions[currentIndex];
+            const total = questions.length;
+
+            // Обновление шапки и прогресс-бара
+            document.getElementById('header-question-counter').textContent = `Вопрос ${currentIndex + 1} из ${total}`;
+            document.getElementById('header-category-pill').textContent = q.category;
+            document.getElementById('question-number-badge').textContent = `Вопрос ${currentIndex + 1} из ${total}`;
+            document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / total) * 100}%`;
+
+            // Бейдж категории с цветовой кодировкой
+            const catBadge = document.getElementById('question-category-badge');
+            catBadge.textContent = q.category;
+            if (q.category === 'Грамматика') {
+                catBadge.className = 'text-xs font-semibold px-3 py-1 rounded-xl bg-indigo-50 text-indigo-700';
+            } else if (q.category === 'Лексика') {
+                catBadge.className = 'text-xs font-semibold px-3 py-1 rounded-xl bg-emerald-50 text-emerald-700';
+            } else {
+                catBadge.className = 'text-xs font-semibold px-3 py-1 rounded-xl bg-blue-50 text-blue-700';
+            }
+
+            // Показ/скрытие блока текста для чтения
+            const readingBox = document.getElementById('reading-passage-box');
+            if (q.isReading) {
+                readingBox.classList.remove('hidden');
+                document.getElementById('reading-passage-text').textContent = READING_PASSAGE;
+            } else {
+                readingBox.classList.add('hidden');
+            }
+
+            // Текст вопроса
+            document.getElementById('question-text').textContent = q.question;
+
+            // Варианты ответа
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            const letters = ['A', 'B', 'C', 'D'];
+            q.options.forEach((optText, idx) => {
+                const isSelected = userAnswers[currentIndex] === idx;
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.onclick = () => selectOption(idx);
+
+                card.className = `option-card w-full text-left p-4 sm:p-4.5 rounded-2xl border-2 flex items-center gap-3.5 cursor-pointer ${
+                    isSelected 
+                        ? 'border-brand-600 bg-brand-50/60 shadow-xs' 
+                        : 'border-slate-200/80 bg-white hover:border-brand-300 hover:bg-slate-50/70'
+                }`;
+
+                card.innerHTML = `
+                    <span class="w-8 h-8 rounded-xl text-xs font-bold flex items-center justify-center shrink-0 transition-colors ${
+                        isSelected 
+                            ? 'bg-brand-600 text-white' 
+                            : 'bg-slate-100 text-slate-600'
+                    }">
+                        ${letters[idx]}
+                    </span>
+                    <span class="text-sm sm:text-base font-medium ${isSelected ? 'text-slate-900 font-semibold' : 'text-slate-700'} flex-grow">
+                        ${optText}
+                    </span>
+                    <span class="hidden sm:inline-block text-[11px] font-semibold text-slate-400 px-1.5 py-0.5 rounded bg-slate-100/80">
+                        ${idx + 1}
+                    </span>
+                `;
+                optionsContainer.appendChild(card);
+            });
+
+            // Управление кнопками Назад / Далее / Завершить
+            document.getElementById('prev-btn').disabled = currentIndex === 0;
+            const nextBtn = document.getElementById('next-btn');
+            const finishBtn = document.getElementById('finish-btn');
+
+            if (currentIndex === total - 1) {
+                nextBtn.classList.add('hidden');
+                finishBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+                finishBtn.classList.add('hidden');
+            }
+
+            renderNavGrid();
+        }
+
+        // Выбор варианта ответа
+        function selectOption(optionIdx) {
+            userAnswers[currentIndex] = optionIdx;
+            document.getElementById('unanswered-warning').classList.add('hidden');
+            renderQuestion();
+        }
+
+        // Переход к предыдущему вопросу
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                document.getElementById('unanswered-warning').classList.add('hidden');
+                renderQuestion();
+            }
+        }
+
+        // Переход к следующему вопросу
+        function nextQuestion() {
+            if (currentIndex < questions.length - 1) {
+                currentIndex++;
+                document.getElementById('unanswered-warning').classList.add('hidden');
+                renderQuestion();
+            }
+        }
+
+        // Поддержка клавиатуры (1, 2, 3, 4 для выбора и Enter для перехода дальше)
+        document.addEventListener('keydown', (e) => {
+            const quizScreen = document.getElementById('quiz-screen');
+            if (quizScreen.classList.contains('hidden') || isFinished) return;
+
+            if (['1', '2', '3', '4'].includes(e.key)) {
+                e.preventDefault();
+                const idx = parseInt(e.key, 10) - 1;
+                if (idx >= 0 && idx < questions[currentIndex].options.length) {
+                    selectOption(idx);
+                }
+            } else if (e.key === 'Enter') {
+                e.preventDefault();
+                if (currentIndex < questions.length - 1) {
+                    nextQuestion();
+                } else {
+                    finishTest(false);
+                }
+            } else if (e.key === 'ArrowRight') {
+                if (currentIndex < questions.length - 1) nextQuestion();
+            } else if (e.key === 'ArrowLeft') {
+                if (currentIndex > 0) prevQuestion();
+            }
+        });
+
+        // Завершение теста
+        function finishTest(force = false) {
+            // Проверка неотвеченных вопросов, если завершение не принудительное
+            if (!force) {
+                const unanswered = [];
+                userAnswers.forEach((ans, idx) => {
+                    if (ans === null) unanswered.push(idx + 1);
+                });
+
+                if (unanswered.length > 0) {
+                    const warnBox = document.getElementById('unanswered-warning');
+                    document.getElementById('unanswered-list-text').textContent = 
+                        `Пропущены вопросы: ${unanswered.join(', ')}`;
+                    warnBox.classList.remove('hidden');
+                    return;
+                }
+            }
+
+            isFinished = true;
+            clearInterval(timerInterval);
+
+            // Скрытие экрана теста и отображение результатов
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('test-header-stats').classList.add('hidden');
+            document.getElementById('progress-container').classList.add('hidden');
+            document.getElementById('results-screen').classList.remove('hidden');
+
+            calculateAndRenderResults();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Подсчет баллов и рендеринг экрана результатов
+        function calculateAndRenderResults() {
+            let correctCount = 0;
+            const categoryStats = {
+                "Грамматика": { total: 0, correct: 0, weakTopics: new Set() },
+                "Лексика": { total: 0, correct: 0, weakTopics: new Set() },
+                "Чтение": { total: 0, correct: 0, weakTopics: new Set() }
+            };
+
+            questions.forEach((q, idx) => {
+                const isCorrect = userAnswers[idx] === q.correct;
+                if (isCorrect) correctCount++;
+
+                categoryStats[q.category].total++;
+                if (isCorrect) {
+                    categoryStats[q.category].correct++;
+                } else {
+                    categoryStats[q.category].weakTopics.add(q.topic);
+                }
+            });
+
+            const total = questions.length;
+            const percentage = Math.round((correctCount / total) * 100);
+
+            // Баннер таймаута
+            const timeoutBanner = document.getElementById('timeout-banner');
+            if (finishedByTimeout) {
+                timeoutBanner.classList.remove('hidden');
+            } else {
+                timeoutBanner.classList.add('hidden');
+            }
+
+            // Отображение затраченного времени
+            const timeBadge = document.getElementById('time-spent-badge');
+            if (timerEnabled) {
+                timeBadge.classList.remove('hidden');
+                const spent = totalTimeSeconds - Math.max(0, remainingSeconds);
+                document.getElementById('final-time').textContent = formatTime(spent);
+            } else {
+                timeBadge.classList.add('hidden');
+            }
+
+            // Анимация кругового прогресс-бара
+            document.getElementById('score-percentage').textContent = `${percentage}%`;
+            document.getElementById('score-fraction').textContent = `${correctCount} из ${total}`;
+
+            const circle = document.getElementById('score-circle');
+            const circumference = 263.89; // 2 * Math.PI * 42
+            const offset = circumference - (percentage / 100) * circumference;
+
+            // Вердикт строго по шкале из требований
+            const verdictBadge = document.getElementById('verdict-badge');
+            const verdictTitle = document.getElementById('verdict-title');
+            const verdictSubtitle = document.getElementById('verdict-subtitle');
+
+            if (percentage >= 85) {
+                circle.setAttribute('stroke', '#10b981'); // emerald-500
+                verdictBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3 bg-emerald-100 text-emerald-800';
+                verdictBadge.textContent = 'Уровень A1 успешно подтверждён';
+                verdictTitle.textContent = 'Отлично! Вы полностью готовы к переходу на уровень A2';
+                verdictSubtitle.textContent = 'Вы уверенно владеете базовой грамматикой, лексикой и пониманием текста. Можно смело начинать программу Pre-Intermediate (A2).';
+            } else if (percentage >= 75) {
+                circle.setAttribute('stroke', '#4f46e5'); // brand-600
+                verdictBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3 bg-brand-100 text-brand-800';
+                verdictBadge.textContent = 'Проходной балл набран';
+                verdictTitle.textContent = 'Поздравляем! Переход на уровень A2 открыт, но стоит повторить пару тем';
+                verdictSubtitle.textContent = 'Ваш результат выше порога 75%. Ознакомьтесь с разбором ошибок ниже, чтобы закрыть небольшие пробелы перед стартом A2.';
+            } else if (percentage >= 50) {
+                circle.setAttribute('stroke', '#f59e0b'); // amber-500
+                verdictBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3 bg-amber-100 text-amber-800';
+                verdictBadge.textContent = 'Требуется повторение';
+                verdictTitle.textContent = 'Почти готово! Рекомендуется закрепить базу A1 перед переходом на A2';
+                verdictSubtitle.textContent = 'У вас уже есть хорошая основа, но для комфортного обучения на уровне A2 стоит повторить темы, в которых возникли трудности.';
+            } else {
+                circle.setAttribute('stroke', '#ef4444'); // rose-500
+                verdictBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3 bg-rose-100 text-rose-800';
+                verdictBadge.textContent = 'Нужна практика уровня A1';
+                verdictTitle.textContent = 'Стоит повторить основы уровня A1, прежде чем двигаться дальше';
+                verdictSubtitle.textContent = 'Не расстраивайтесь! Изучите подробные объяснения к каждому вопросу ниже и попробуйте пройти тест снова.';
+            }
+
+            setTimeout(() => {
+                circle.style.strokeDashoffset = offset;
+            }, 80);
+
+            // Отрисовка разбивки по разделам с рекомендациями
+            const breakdownContainer = document.getElementById('category-breakdown');
+            breakdownContainer.innerHTML = '';
+
+            Object.entries(categoryStats).forEach(([catName, stat]) => {
+                const catPct = Math.round((stat.correct / stat.total) * 100);
+                const weakList = Array.from(stat.weakTopics);
+                
+                let barColor = 'bg-emerald-500';
+                if (catPct < 50) barColor = 'bg-rose-500';
+                else if (catPct < 75) barColor = 'bg-amber-500';
+
+                const recommendationHtml = weakList.length === 0
+                    ? `<p class="text-xs text-emerald-700 font-medium mt-2.5">Отличный результат! Все темы раздела усвоены.</p>`
+                    : `<div class="mt-2.5">
+                         <span class="text-[11px] font-semibold text-slate-500 block mb-1">Что стоит повторить:</span>
+                         <ul class="text-xs text-slate-700 space-y-0.5 list-disc list-inside">
+                            ${weakList.slice(0, 3).map(t => `<li>${t}</li>`).join('')}
+                         </ul>
+                       </div>`;
+
+                const card = document.createElement('div');
+                card.className = 'bg-slate-50/90 rounded-2xl p-4 border border-slate-200/70 flex flex-col justify-between';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="font-bold text-slate-900 text-sm">${catName}</span>
+                            <span class="text-xs font-bold text-slate-700">${stat.correct}/${stat.total} (${catPct}%)</span>
+                        </div>
+                        <div class="w-full bg-slate-200/80 h-2 rounded-full overflow-hidden">
+                            <div class="${barColor} h-2 rounded-full transition-all duration-700" style="width: ${catPct}%"></div>
+                        </div>
+                    </div>
+                    ${recommendationHtml}
+                `;
+                breakdownContainer.appendChild(card);
+            });
+
+            // Сброс фильтра разбора на "Все вопросы" и отрисовка списка
+            filterReview('all');
+        }
+
+        // Фильтрация и отрисовка разбора всех 20 вопросов
+        function filterReview(mode) {
+            const btnAll = document.getElementById('filter-all');
+            const btnIncorrect = document.getElementById('filter-incorrect');
+            const errorCount = questions.filter((q, idx) => userAnswers[idx] !== q.correct).length;
+
+            btnAll.textContent = `Все вопросы (${questions.length})`;
+            btnIncorrect.textContent = `Только ошибки (${errorCount})`;
+
+            if (mode === 'all') {
+                btnAll.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-xs transition-all cursor-pointer';
+                btnIncorrect.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
+            } else {
+                btnIncorrect.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-xs transition-all cursor-pointer';
+                btnAll.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
+            }
+
+            const reviewList = document.getElementById('review-list');
+            reviewList.innerHTML = '';
+
+            const filteredItems = questions
+                .map((q, idx) => ({ q, idx, userAns: userAnswers[idx] }))
+                .filter(item => mode === 'all' || item.userAns !== item.q.correct);
+
+            if (filteredItems.length === 0) {
+                reviewList.innerHTML = `
+                    <div class="bg-white rounded-3xl p-8 text-center border border-slate-200/80">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-3">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-base">Ошибок нет!</h4>
+                        <p class="text-sm text-slate-500 mt-1">Вы ответили правильно на все 20 вопросов теста.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filteredItems.forEach(({ q, idx, userAns }) => {
+                const isCorrect = userAns === q.correct;
+                const userAnswerText = userAns !== null ? q.options[userAns] : 'Нет ответа (пропущено)';
+                const correctAnswerText = q.options[q.correct];
+
+                const itemCard = document.createElement('div');
+                itemCard.className = `bg-white rounded-2xl p-5 sm:p-6 border shadow-2xs ${
+                    isCorrect ? 'border-slate-200/80' : 'border-rose-200/90'
+                }`;
+
+                itemCard.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-lg ${
+                                isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
+                            }">
+                                ${isCorrect ? '✓ Верно' : '✕ Ошибка'} • Вопрос ${idx + 1}
+                            </span>
+                            <span class="text-xs font-medium text-slate-500">${q.category} • ${q.topic}</span>
+                        </div>
+                    </div>
+
+                    <p class="font-bold text-slate-900 text-base sm:text-lg mb-4">${q.question}</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4 text-sm">
+                        <div class="p-3 rounded-xl border ${
+                            isCorrect 
+                                ? 'bg-emerald-50/70 border-emerald-200 text-emerald-900' 
+                                : 'bg-rose-50/70 border-rose-200 text-rose-900'
+                        }">
+                            <span class="text-[11px] uppercase tracking-wider font-bold opacity-75 block mb-0.5">Ваш ответ:</span>
+                            <span class="font-semibold">${userAnswerText}</span>
+                        </div>
+
+                        ${!isCorrect ? `
+                        <div class="p-3 rounded-xl border bg-emerald-50/70 border-emerald-200 text-emerald-900">
+                            <span class="text-[11px] uppercase tracking-wider font-bold opacity-75 block mb-0.5">Правильный ответ:</span>
+                            <span class="font-semibold">${correctAnswerText}</span>
+                        </div>
+                        ` : ''}
+                    </div>
+
+                    <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/60 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        <strong class="text-slate-900">Объяснение:</strong> ${q.explanation}
+                    </div>
+                `;
+                reviewList.appendChild(itemCard);
+            });
+        }
+
+        // Повторное прохождение теста (возврат на стартовый экран или мгновенный перезапуск с перемешиванием)
+        function restartTest() {
+            clearInterval(timerInterval);
+            document.getElementById('score-circle').style.strokeDashoffset = '263.89';
+            startTest();
+        }
+    </script>
+</body>
+</html>
